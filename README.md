@@ -68,3 +68,6 @@ The React client calls a REST API. Express routes handle requests, Mongoose mode
 ## AI tools and APIs
 Claude (code generation and debugging), Groq API (`openai/gpt-oss-20b`).
 
+
+## Organization
+SyncSaS Technologies: https://github.com/SyncSasTechnologies

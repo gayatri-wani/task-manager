@@ -38,7 +38,7 @@ console.log(`Frontend build found: ${fs.existsSync(path.join(clientDist, 'index.
 
 mongoose
   .connect(MONGO_URI)
-  .then(() => app.listen(PORT, () => console.log(`API running on ${PORT}`)))
+  .then(() => app.listen(PORT, '0.0.0.0', () => console.log(`API running on ${PORT}`)))
   .catch((err) => {
     console.error(err.message);
     process.exit(1);
