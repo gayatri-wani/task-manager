@@ -1,4 +1,7 @@
 import 'dotenv/config';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -15,6 +18,8 @@ if (!MONGO_URI || !JWT_SECRET) {
   process.exit(1);
 }
 
+const clientDist = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
+
 const app = express();
 app.set('trust proxy', 1);
 app.use(helmet());
@@ -25,8 +30,11 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/ai', aiRoutes);
+app.use(express.static(clientDist));
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 app.use(errorHandler);
+
+console.log(`Frontend build found: ${fs.existsSync(path.join(clientDist, 'index.html'))}`);
 
 mongoose
   .connect(MONGO_URI)
